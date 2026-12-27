@@ -151,4 +151,29 @@ export const PROJECTS_DATA: ProjectItem[] = [
     accentColor: '#3b82f6',
     visualPattern: 'education',
   },
+  {
+    id: 'hotel-website',
+    code: 'PROJECT 07',
+    title: 'Hotel Website',
+    type: 'Hospitality / Web Development',
+    category: 'standard',
+    defaultStatus: 'Concept',
+    description:
+      'Hospitality website project slot reserved for a responsive hotel presentation site. Note: the inspected URL (demohotel11.netlify.app) currently serves the Nirmal Sweets & Namkeen demo rather than hotel room listings.',
+    technologies: ['Netlify', 'React', 'Vite'],
+    features: [
+      'Live Netlify URL checked (HTTP 200)',
+      'Responsive viewport check completed',
+      'Honest separation from Nirmal Sweets demo',
+    ],
+    plannedFeatures: [
+      'Hotel homepage & property overview',
+      'Room & accommodation showcase',
+      'Gallery, facilities & contact UI',
+    ],
+    liveUrl: 'https://demohotel11.netlify.app/',
+    accentColor: '#93c5fd',
+    visualPattern: 'services',
+    note: 'Replace liveUrl with the dedicated hotel website deployment once published.',
+  },
 ];

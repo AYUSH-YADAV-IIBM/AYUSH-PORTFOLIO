@@ -9,6 +9,8 @@ import { TiltCard } from '../ui/TiltCard';
 import { ProjectVisual } from '../ui/ProjectVisual';
 import { ProjectModal } from '../ui/ProjectModal';
 import { PriyatamCaseStudyModal } from '../ui/PriyatamCaseStudyModal';
+import { ProjectCaseStudyModal } from '../ui/ProjectCaseStudyModal';
+import { RICH_PROJECT_CASE_STUDIES } from '../../data/projectCaseStudies';
 
 const STATUS_STYLES: Record<ProjectStatus, string> = {
   Completed: 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300',
@@ -99,14 +101,18 @@ export const ProjectsSection: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedProject(project)}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition ${
-                      project.id === 'priyatam-edits'
+                      project.id === 'priyatam-edits' ||
+                      Boolean(RICH_PROJECT_CASE_STUDIES[project.id])
                         ? 'border border-sky-400/40 bg-sky-500/18 text-white hover:bg-sky-500/30'
                         : 'bg-white/10 text-white hover:bg-sky-500/20 hover:text-sky-100'
                     }`}
                   >
                     <Info className="h-3.5 w-3.5" />
                     <span>
-                      {project.id === 'priyatam-edits' ? 'Full Case Study' : 'Project Details'}
+                      {project.id === 'priyatam-edits' ||
+                      Boolean(RICH_PROJECT_CASE_STUDIES[project.id])
+                        ? 'Full Case Study'
+                        : 'Project Details'}
                     </span>
                   </button>
 
@@ -217,8 +223,31 @@ export const ProjectsSection: React.FC = () => {
         onClose={() => setSelectedProject(null)}
       />
 
+      <ProjectCaseStudyModal
+        study={
+          selectedProject && RICH_PROJECT_CASE_STUDIES[selectedProject.id]
+            ? RICH_PROJECT_CASE_STUDIES[selectedProject.id]
+            : null
+        }
+        status={
+          selectedProject
+            ? statusMap[selectedProject.id] ?? selectedProject.defaultStatus
+            : 'Concept'
+        }
+        onStatusChange={(next) => {
+          if (selectedProject) handleStatusChange(selectedProject.id, next);
+        }}
+        onClose={() => setSelectedProject(null)}
+      />
+
       <ProjectModal
-        project={selectedProject?.id === 'priyatam-edits' ? null : selectedProject}
+        project={
+          selectedProject &&
+          selectedProject.id !== 'priyatam-edits' &&
+          !RICH_PROJECT_CASE_STUDIES[selectedProject.id]
+            ? selectedProject
+            : null
+        }
         status={
           selectedProject
             ? statusMap[selectedProject.id] ?? selectedProject.defaultStatus
