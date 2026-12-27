@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050608;
+  --color-charcoal: #0b0d12;
+  --color-surface: #11151e;
+  --color-electric: #3b82f6;
+  --color-cyan-accent: #38bdf8;
+  --color-ice: #e0f2fe;
+}
+
+@layer base {
+  html {
+    background-color: #050608;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #050608;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.55);
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 21, 30, 0.72) 0%,
+    rgba(9, 12, 18, 0.62) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-nav {
+  background: rgba(8, 10, 15, 0.68);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card-subtle {
+  background: rgba(15, 19, 28, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Subtle architectural grid overlay */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.cyber-grid-fade {
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 100%);
+}
+
+/* Premium subtle text shine */
+.text-gradient-electric {
+  background: linear-gradient(120deg, #ffffff 15%, #93c5fd 55%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Luxury-tech metallic chrome gradient with smooth specular light reflection */
+@keyframes chromeSheen {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+.text-metallic-chrome {
+  background: linear-gradient(
+    112deg,
+    #7e8999 0%,
+    #cbd5e1 18%,
+    #ffffff 34%,
+    #e2e8f0 44%,
+    #8894a6 56%,
+    #ffffff 70%,
+    #b6c2d2 86%,
+    #748091 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chromeSheen 4.8s ease-in-out infinite;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.22))
+    drop-shadow(0 2px 0 rgba(100, 116, 139, 0.42))
+    drop-shadow(0 4px 0 rgba(30, 41, 59, 0.55))
+    drop-shadow(0 10px 26px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 18px rgba(59, 130, 246, 0.16));
+}
+
+/* Refined satin electric blue — crisp, never excessive neon */
+.text-luxury-electric {
+  background: linear-gradient(100deg, #93c5fd 0%, #3b82f6 52%, #60a5fa 100%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 2px 0 rgba(15, 23, 42, 0.72))
+    drop-shadow(0 6px 18px rgba(0, 0, 0, 0.9))
+    drop-shadow(0 0 14px rgba(59, 130, 246, 0.28));
+}
+
+/* Pure white with subtle electric-blue specular reflection */
+.text-white-blue-sheen {
+  background: linear-gradient(
+    110deg,
+    #e2e8f0 0%,
+    #ffffff 28%,
+    #bfdbfe 46%,
+    #ffffff 62%,
+    #dbeafe 82%,
+    #93c5fd 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: chromeSheen 4.4s ease-in-out infinite;
+  filter:
+    drop-shadow(0 1px 0 rgba(191, 219, 254, 0.25))
+    drop-shadow(0 3px 0 rgba(30, 41, 59, 0.6))
+    drop-shadow(0 10px 24px rgba(0, 0, 0, 0.92))
+    drop-shadow(0 0 16px rgba(59, 130, 246, 0.22));
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
