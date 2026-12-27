@@ -8,6 +8,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { TiltCard } from '../ui/TiltCard';
 import { ProjectVisual } from '../ui/ProjectVisual';
 import { ProjectModal } from '../ui/ProjectModal';
+import { PriyatamCaseStudyModal } from '../ui/PriyatamCaseStudyModal';
 
 const STATUS_STYLES: Record<ProjectStatus, string> = {
   Completed: 'border-emerald-400/35 bg-emerald-500/12 text-emerald-300',
@@ -97,10 +98,16 @@ export const ProjectsSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-sky-500/20 hover:text-sky-100"
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition ${
+                      project.id === 'priyatam-edits'
+                        ? 'border border-sky-400/40 bg-sky-500/18 text-white hover:bg-sky-500/30'
+                        : 'bg-white/10 text-white hover:bg-sky-500/20 hover:text-sky-100'
+                    }`}
                   >
                     <Info className="h-3.5 w-3.5" />
-                    <span>Project Details</span>
+                    <span>
+                      {project.id === 'priyatam-edits' ? 'Full Case Study' : 'Project Details'}
+                    </span>
                   </button>
 
                   {project.liveUrl && (
@@ -203,8 +210,15 @@ export const ProjectsSection: React.FC = () => {
         )}
       </div>
 
+      <PriyatamCaseStudyModal
+        open={selectedProject?.id === 'priyatam-edits'}
+        status={statusMap['priyatam-edits'] ?? 'Completed'}
+        onStatusChange={(next) => handleStatusChange('priyatam-edits', next)}
+        onClose={() => setSelectedProject(null)}
+      />
+
       <ProjectModal
-        project={selectedProject}
+        project={selectedProject?.id === 'priyatam-edits' ? null : selectedProject}
         status={
           selectedProject
             ? statusMap[selectedProject.id] ?? selectedProject.defaultStatus
