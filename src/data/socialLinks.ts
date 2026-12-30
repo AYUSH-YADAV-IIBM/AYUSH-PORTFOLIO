@@ -11,13 +11,8 @@ export interface SocialLinkItem {
 }
 
 /**
- * Single source of truth for all verified social profiles.
- * Only verified accounts provided by Ayush Yadav are active here.
- *
- * Optional future slots (hidden until real URLs are provided):
- * - LinkedIn: add when URL is available
- * - YouTube: add when URL is available
- * - X (Twitter): add when URL is available
+ * Single source of truth for verified contact & social links.
+ * LinkedIn placeholder is shown transparently in Contact without inventing a URL.
  */
 export const VERIFIED_SOCIAL_LINKS: SocialLinkItem[] = [
   {
@@ -41,13 +36,13 @@ export const VERIFIED_SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'email',
     name: 'Email',
-    handle: 'AYUSHKUMAR85890@GMAIL.COM',
+    handle: 'ayushkumar8589@gmail.com',
     description: 'Reach out directly for collaborations, learning discussions, or opportunities.',
-    url: 'mailto:AYUSHKUMAR85890@GMAIL.COM',
+    url: 'mailto:ayushkumar8589@gmail.com',
     ctaLabel: 'Send Email',
     external: false,
   },
 ];
 
-export const PRIMARY_EMAIL = 'AYUSHKUMAR85890@GMAIL.COM';
-export const PRIMARY_MAILTO = 'mailto:AYUSHKUMAR85890@GMAIL.COM';
+export const PRIMARY_EMAIL = 'ayushkumar8589@gmail.com';
+export const PRIMARY_MAILTO = 'mailto:ayushkumar8589@gmail.com';

@@ -13,8 +13,10 @@ import { CustomCursor } from './components/ui/CustomCursor';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 import { CybersecuritySection } from './components/sections/CybersecuritySection';
+import { AutomationSection } from './components/sections/AutomationSection';
 import { SkillsSection } from './components/sections/SkillsSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
+import { EducationSection } from './components/sections/EducationSection';
 import { LearningSection } from './components/sections/LearningSection';
 import { StudyPortalSection } from './components/sections/StudyPortalSection';
 import { ContactSection } from './components/sections/ContactSection';
@@ -146,8 +148,10 @@ export default function App() {
         <HeroSection />
         <AboutSection />
         <CybersecuritySection />
+        <AutomationSection />
         <SkillsSection />
         <ProjectsSection />
+        <EducationSection />
         <LearningSection />
         <StudyPortalSection />
         <ContactSection />

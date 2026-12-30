@@ -128,7 +128,7 @@ export const ProjectsSection: React.FC = () => {
                     </a>
                   )}
 
-                  {project.githubUrl && (
+                  {project.githubUrl ? (
                     <a
                       href={project.githubUrl}
                       target="_blank"
@@ -136,8 +136,13 @@ export const ProjectsSection: React.FC = () => {
                       className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-medium text-slate-300 transition hover:text-white"
                     >
                       <Github className="h-3.5 w-3.5" />
-                      <span>Source</span>
+                      <span>GitHub</span>
                     </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-white/12 bg-white/[0.02] px-2.5 py-2 font-mono text-[10px] text-slate-400">
+                      <Github className="h-3 w-3 opacity-60" />
+                      <span>Repository link pending</span>
+                    </span>
                   )}
 
                   <button

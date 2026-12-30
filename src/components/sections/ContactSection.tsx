@@ -252,8 +252,8 @@ export const ContactSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.5, delay: 0.05 }}
             className="glass-panel flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-4"
           >
             <div>
@@ -277,6 +277,20 @@ export const ContactSection: React.FC = () => {
                 <Mail className="h-4 w-4" />
                 <span>Send Direct Email</span>
               </MagneticButton>
+
+              <a
+                href={SITE_CONFIG.studyPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-5 py-2.5 text-xs font-medium text-slate-200 transition hover:border-sky-400/45 hover:text-white"
+              >
+                <span>Open Study Portal (StudyZonee)</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-sky-400" />
+              </a>
+
+              <div className="mt-4 rounded-xl border border-dashed border-white/12 bg-white/[0.02] px-3.5 py-2.5 font-mono text-[11px] text-slate-400">
+                LinkedIn: URL pending (no placeholder link invented)
+              </div>
             </div>
 
             <p className="mt-8 border-t border-white/10 pt-5 text-xs leading-relaxed text-slate-400">

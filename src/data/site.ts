@@ -6,22 +6,21 @@ const instagramLink = VERIFIED_SOCIAL_LINKS.find((s) => s.id === 'instagram')?.u
 export const SITE_CONFIG = {
   name: 'Ayush Yadav',
   shortName: 'AY',
-  roleHeadline: 'Aspiring Cybersecurity Professional',
-  heroTagline: 'Learning. Building. Securing.',
+  roleHeadline: 'Aspiring Cybersecurity Professional • SOC Analyst / Blue Team',
+  heroTagline: 'Learning Security. Building Technology. Solving Problems.',
+  careerDirection: 'SOC Analyst / Blue Team',
   mainMessage:
-    'Building my future in Cybersecurity, exploring technology and creating meaningful digital experiences.',
+    'Focused on building a strong foundation in Cybersecurity (SOC Analyst / Blue Team) while exploring Full-stack Development, Python, C, JavaScript, Data Analysis, AI, and Automation as additional learning interests.',
   aboutBio:
-    "I'm Ayush Yadav, a technology enthusiast with a primary interest in Cybersecurity. I enjoy exploring programming, web development and emerging technologies. Through practical projects and continuous learning, I'm working towards building a strong foundation in cybersecurity and software development.",
+    "I'm Ayush Yadav, an aspiring Cybersecurity professional currently pursuing BCA at IGNOU. My primary career goal is Cybersecurity with a Blue Team / SOC Analyst direction. Alongside security labs, Linux, and networking, I explore Full-stack Development, programming (Python, C, JavaScript), Data Analysis, AI, and n8n automation through practical projects and continuous learning.",
   closingStatement:
-    'I am building my future in Cybersecurity, learning continuously and turning my knowledge into practical projects.',
+    'Learning Security. Building Technology. Solving Problems. — Honest progress, continuous labs, and practical projects.',
   studyPortalUrl: 'https://studyzonee.netlify.app/',
-  // Contact & verified social links sourced from src/data/socialLinks.ts
   contact: {
     email: PRIMARY_EMAIL,
     isEmailConfigured: true,
     github: githubLink,
     instagram: instagramLink,
-    // Set to your Formspree / Web3Forms / custom API endpoint to enable live email submission
     formEndpoint: '',
   },
 };
@@ -30,39 +29,57 @@ export const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'cybersecurity', label: 'Cybersecurity' },
+  { id: 'automation', label: 'Automation' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'learning', label: 'Learning' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
 export const TECH_INTERESTS = [
   {
-    title: 'Cybersecurity',
-    description: 'Primary career direction — understanding systems, networks, vulnerabilities, and defensive thinking.',
+    title: 'Cybersecurity (Primary)',
+    description:
+      'Primary career goal — Linux, networking, defensive monitoring, and building toward SOC Analyst / Blue Team roles.',
     primary: true,
   },
   {
-    title: 'Web Development',
-    description: 'Building responsive, dark-first interfaces and full-stack web experiences with React and modern tooling.',
+    title: 'Full-stack Development',
+    description:
+      'Additional interest — building responsive web apps with HTML, CSS, JavaScript, React, Vite, and Supabase.',
     primary: false,
   },
   {
     title: 'Programming',
-    description: 'Writing clean logic in Python, C, and JavaScript to strengthen problem-solving fundamentals.',
+    description:
+      'Additional interest — strengthening fundamentals and logic using Python, C, and JavaScript.',
     primary: false,
   },
   {
-    title: 'Automation & UI/UX',
-    description: 'Exploring workflow automation, thoughtful user experience, and emerging digital systems.',
+    title: 'AI, Data & Automation',
+    description:
+      'Additional interest — exploring n8n workflows, AI-assisted automation, and data analysis fundamentals.',
     primary: false,
   },
 ];
 
 export const CURRENT_GOALS = [
-  'Strengthen computer networking, TCP/IP, DNS, and HTTP/HTTPS fundamentals.',
-  'Become comfortable working daily inside the Linux command-line environment.',
-  'Write practical Python scripts for automation and security learning labs.',
-  'Understand common web security risks and how modern applications defend against them.',
-  'Document every project and learning milestone transparently in public.',
+  'Strengthen Linux command-line fluency across Ubuntu and Kali Linux.',
+  'Deepen networking fundamentals: IP addressing, DNS, ports, protocols, and troubleshooting.',
+  'Continue hands-on practice on TryHackMe labs and isolated virtual machine exercises.',
+  'Explore defensive Blue Team / SOC Analyst workflows including log reading and incident awareness.',
+  'Document every lab, workflow, and project transparently without exaggerating experience.',
 ];
+
+export const EDUCATION_DATA = {
+  degree: 'Bachelor of Computer Applications (BCA)',
+  university: 'IGNOU (Indira Gandhi National Open University)',
+  status: 'Pursuing',
+  subjects: [
+    'Computer Basics & PC Software',
+    'Mathematics',
+    'Practical Lab',
+    'English at the Workplace',
+    'Environmental Studies',
+  ],
+};
